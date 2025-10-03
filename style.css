@@ -1,0 +1,15 @@
+nav {
+    background-color: beige;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: larger;
+}
+
+body {
+    margin: 0;
+}
+
+.container {
+    margin: 8px 32px;
+}
