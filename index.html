@@ -1,27 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITF Simple Bank</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav>
-        <p>68070286</p>
-        <h2>ITF Website</h2>
-        <p>Week 14</p>
-    </nav>
-    <div class="container">
-        <div>
-            <img src="Sweet-angel.png" width="90" alt="Angel">
-        </div>
-        <div>
-            Enter number: <input type="number" id="myinput" value="0" />
-            <button onclick="add(This.innerText)">+1</button>
-            Right
-        </div>
+
+  <!-- ===== Header ===== -->
+  <div class="header">
+    <span>67070057</span>
+    <span>ITF Website</span>
+    <span>Week 14</span>
+  </div>
+
+  <!-- ===== Main Content ===== -->
+  <div class="main-container">
+    
+    <!-- Title -->
+    <div class="title-section">
+      <img src="Furina_Smile.jpg" alt="Smiley">
+      <div class="title-text">
+        <h2>ITF Simple Bank</h2>
+        <p>Welcome to my first HTML + CSS + JS website!</p>
+      </div>
     </div>
-    <script src="script.js"></script>
+
+    <!-- Log -->
+    <div class="log-box" id="log">
+      1, Current account balance: 1000, Current cash balance: 1000
+    </div>
+
+    <!-- Columns -->
+    <div class="columns">
+
+      <!-- ===== Account Overview ===== -->
+      <div class="column">
+        <h3>Account Overview</h3>
+
+        <div class="section-icon">
+          <img src="Furina.jpg" alt="">
+          <strong>Account Information</strong>
+        </div>
+
+        <div class="info-box">
+          <p>Name: Furina The Hydro Archon</p>
+          <p>Type: Savings Account</p>
+        </div>
+
+        <div class="section-icon">
+          <img src="download.jpg" alt="">
+          <strong>Balance Information</strong>
+        </div>
+
+        <label>Current account balance:</label>
+        <input type="number" id="accountBalance" value="1000" readonly>
+
+        <label>Current cash balance:</label>
+        <input type="number" id="cashBalance" value="1000" readonly>
+
+        <div class="section-icon" style="margin-top:10px;">
+          <img src="Item_Bag_of_Mora.jpg" alt="">
+          <strong>Bank Operation</strong>
+        </div>
+
+        <select id="operation">
+          <option value="deposit">Deposit</option>
+          <option value="withdraw">Withdraw</option>
+        </select>
+        <input type="number" id="amount" placeholder="Enter amount">
+        <button onclick="processTransaction()">Proceed</button>
+      </div>
+
+      <!-- ===== Financial Tools ===== -->
+      <div class="column">
+        <h3>Financial Tools</h3>
+
+        <div class="section-icon">
+          <img src="Mora.jpg" alt="">
+          <strong>Currency Converter</strong>
+        </div>
+
+        <label>Input balance:</label>
+        <input type="number" id="inputBalance" value="0">
+
+        <label>Output balance:</label>
+        <input type="number" id="outputBalance" value="0" readonly>
+
+        <label>Input currency:</label>
+        <select id="currency">
+          <option value="USD">USD</option>
+          <option value="THB">THB</option>
+        </select>
+        <button onclick="convertCurrency()">Convert</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let accountBalance = 1000;
+    let cashBalance = 1000;
+
+    function processTransaction() {
+      const operation = document.getElementById('operation').value;
+      const amount = parseFloat(document.getElementById('amount').value);
+      const logBox = document.getElementById('log');
+
+      if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+      }
+
+      if (operation === "deposit") {
+        accountBalance += amount;
+        cashBalance += amount;
+        logBox.innerHTML += `<br>Deposited ${amount}`;
+      } else if (operation === "withdraw") {
+        if (amount > accountBalance) {
+          alert("Insufficient funds!");
+          return;
+        }
+        accountBalance -= amount;
+        cashBalance -= amount;
+        logBox.innerHTML += `<br>Withdrew ${amount}`;
+      }
+
+      document.getElementById('accountBalance').value = accountBalance;
+      document.getElementById('cashBalance').value = cashBalance;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function convertCurrency() {
+      const input = parseFloat(document.getElementById('inputBalance').value);
+      const currency = document.getElementById('currency').value;
+      const output = document.getElementById('outputBalance');
+
+      if (isNaN(input) || input <= 0) {
+        alert("Enter a valid amount.");
+        return;
+      }
+
+      const rate = 36; // 1 USD = 36 THB
+      let result;
+
+      if (currency === "USD") {
+        result = input * rate;
+      } else {
+        result = input / rate;
+      }
+
+      output.value = result.toFixed(2);
+    }
+  </script>
+
 </body>
 </html>
